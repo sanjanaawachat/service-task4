@@ -1,0 +1,40 @@
+
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Todo Form</h4>
+        </div>
+
+        <div class="card-body">
+          <form #todoForm="ngForm" (ngSubmit)="onAddTodo()">
+
+            <div class="form-group">
+              <label for="todoItem">Todo Item</label>
+              <input
+                type="text"
+                id="todoItem"
+                name="todoItem"
+                class="form-control"
+                ngModel
+                required
+                placeholder="Enter todo item">
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary btn-block"
+              [disabled]="todoForm.invalid">
+              Add Todo
+            </button>
+
+            
+            <button
+            (click)="updatedobj()"
+              type="button"
+              class="btn btn-warning btn-block"
+              [disabled]="todoForm.invalid">
+              Update Todo
+            </button>
+          </form>
+        </div>
+
+      </div>
